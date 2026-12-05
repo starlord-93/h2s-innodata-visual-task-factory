@@ -1,0 +1,26 @@
+{
+  "by_difficulty": {
+    "medium": 20
+  },
+  "by_family": {
+    "scatter_plot": 20
+  },
+  "by_qtype": {
+    "scatter_plot/count_points": 20
+  },
+  "families": [
+    "scatter_plot"
+  ],
+  "generator_version": "1.0.0",
+  "n_per_family": 20,
+  "n_tasks": 20,
+  "overrides": {
+    "n": 40
+  },
+  "python": "3.13.18",
+  "rejected_samples": {},
+  "seconds": 1.9,
+  "seed": 101,
+  "trap_ratio": 0.0,
+  "trap_tasks": 0
+}

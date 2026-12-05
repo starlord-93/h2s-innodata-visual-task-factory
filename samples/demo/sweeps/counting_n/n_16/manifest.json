@@ -1,0 +1,26 @@
+{
+  "by_difficulty": {
+    "medium": 20
+  },
+  "by_family": {
+    "counting": 20
+  },
+  "by_qtype": {
+    "counting/count_total": 20
+  },
+  "families": [
+    "counting"
+  ],
+  "generator_version": "1.0.0",
+  "n_per_family": 20,
+  "n_tasks": 20,
+  "overrides": {
+    "n": 16
+  },
+  "python": "3.13.18",
+  "rejected_samples": {},
+  "seconds": 0.8,
+  "seed": 101,
+  "trap_ratio": 0.0,
+  "trap_tasks": 0
+}

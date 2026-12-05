@@ -1,0 +1,35 @@
+{
+  "family": "counting",
+  "knob": "n",
+  "values": [
+    4,
+    8,
+    12,
+    16,
+    24,
+    32,
+    40
+  ],
+  "n_per_value": 20,
+  "qtype": "count_total",
+  "results": {
+    "cv-pixel-baseline": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      0.95,
+      0.95,
+      0.9
+    ],
+    "mock-random": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  }
+}

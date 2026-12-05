@@ -1,0 +1,308 @@
+{
+  "run_dir": "/home/user/vtf/samples/demo",
+  "n_tasks": 330,
+  "checks": {
+    "V1_checked": 330,
+    "V2_checked": 330,
+    "V3_positive_checked": 1299,
+    "V3_negative_checked": 1147,
+    "V1_within_tolerance": 1
+  },
+  "failures": {},
+  "failure_examples": {},
+  "passed": true,
+  "fairness": {
+    "bar_chart": {
+      "top_gap_px": {
+        "min": 10.74,
+        "max": 204.07,
+        "n": 30,
+        "rule": 3.0
+      },
+      "top_gap_px_on_argmax": {
+        "min": 10.74,
+        "rule": 3.0,
+        "n": 7
+      }
+    },
+    "line_chart": {},
+    "pie_chart": {},
+    "scatter_plot": {
+      "min_center_dist_px": {
+        "min": 6.02,
+        "max": 72.58,
+        "n": 30,
+        "rule": null
+      }
+    },
+    "table": {
+      "min_ink": {
+        "min": 0.25,
+        "max": 0.435,
+        "n": 30,
+        "rule": 0.05
+      },
+      "all_text_fits": {
+        "min": 1.0,
+        "max": 1.0,
+        "n": 30,
+        "rule": 1.0
+      }
+    },
+    "counting": {
+      "min_visible_frac": {
+        "min": 0.821,
+        "max": 1.0,
+        "n": 30,
+        "rule": 0.55
+      }
+    },
+    "clock": {
+      "minute_hand_isolated": {
+        "min": 1.0,
+        "max": 1.0,
+        "n": 30,
+        "rule": 1.0
+      }
+    },
+    "spatial": {},
+    "grid_map": {
+      "cells_read_back": {
+        "min": 1.0,
+        "max": 1.0,
+        "n": 30,
+        "rule": 1.0
+      }
+    },
+    "ocr_text": {},
+    "calendar": {}
+  },
+  "answer_balance": {
+    "bar_chart/argmax": {
+      "n": 7,
+      "distinct_answers": 7,
+      "majority_guess_acc": 0.143
+    },
+    "bar_chart/argmin": {
+      "n": 4,
+      "distinct_answers": 4,
+      "majority_guess_acc": 0.25
+    },
+    "bar_chart/compare": {
+      "n": 3,
+      "distinct_answers": 2,
+      "majority_guess_acc": 0.667
+    },
+    "bar_chart/count_above": {
+      "n": 5,
+      "distinct_answers": 3,
+      "majority_guess_acc": 0.4
+    },
+    "bar_chart/diff": {
+      "n": 3,
+      "distinct_answers": 3,
+      "majority_guess_acc": 0.333
+    },
+    "bar_chart/ratio": {
+      "n": 4,
+      "distinct_answers": 4,
+      "majority_guess_acc": 0.25
+    },
+    "bar_chart/value_of": {
+      "n": 4,
+      "distinct_answers": 4,
+      "majority_guess_acc": 0.25
+    },
+    "calendar/count_marked": {
+      "n": 11,
+      "distinct_answers": 6,
+      "majority_guess_acc": 0.455
+    },
+    "calendar/count_weekday": {
+      "n": 3,
+      "distinct_answers": 2,
+      "majority_guess_acc": 0.667
+    },
+    "calendar/nth_weekday": {
+      "n": 8,
+      "distinct_answers": 4,
+      "majority_guess_acc": 0.375
+    },
+    "calendar/weekday_of": {
+      "n": 8,
+      "distinct_answers": 5,
+      "majority_guess_acc": 0.375
+    },
+    "clock/minutes_until_hour": {
+      "n": 9,
+      "distinct_answers": 8,
+      "majority_guess_acc": 0.222
+    },
+    "clock/read_time": {
+      "n": 21,
+      "distinct_answers": 20,
+      "majority_guess_acc": 0.095
+    },
+    "counting/count_color": {
+      "n": 4,
+      "distinct_answers": 3,
+      "majority_guess_acc": 0.5
+    },
+    "counting/count_color_shape": {
+      "n": 9,
+      "distinct_answers": 3,
+      "majority_guess_acc": 0.444
+    },
+    "counting/count_shape": {
+      "n": 10,
+      "distinct_answers": 6,
+      "majority_guess_acc": 0.3
+    },
+    "counting/count_total": {
+      "n": 4,
+      "distinct_answers": 4,
+      "majority_guess_acc": 0.25
+    },
+    "counting/most_common_shape": {
+      "n": 3,
+      "distinct_answers": 3,
+      "majority_guess_acc": 0.333
+    },
+    "grid_map/cell_lookup": {
+      "n": 9,
+      "distinct_answers": 3,
+      "majority_guess_acc": 0.667
+    },
+    "grid_map/count_walls_row": {
+      "n": 6,
+      "distinct_answers": 3,
+      "majority_guess_acc": 0.5
+    },
+    "grid_map/shortest_path": {
+      "n": 15,
+      "distinct_answers": 10,
+      "majority_guess_acc": 0.2
+    },
+    "line_chart/compare_at": {
+      "n": 8,
+      "distinct_answers": 5,
+      "majority_guess_acc": 0.25
+    },
+    "line_chart/count_increases": {
+      "n": 4,
+      "distinct_answers": 4,
+      "majority_guess_acc": 0.25
+    },
+    "line_chart/peak_x": {
+      "n": 7,
+      "distinct_answers": 5,
+      "majority_guess_acc": 0.286
+    },
+    "line_chart/trend": {
+      "n": 3,
+      "distinct_answers": 1,
+      "majority_guess_acc": 1.0
+    },
+    "line_chart/value_at": {
+      "n": 8,
+      "distinct_answers": 8,
+      "majority_guess_acc": 0.125
+    },
+    "ocr_text/count_char": {
+      "n": 9,
+      "distinct_answers": 2,
+      "majority_guess_acc": 0.889
+    },
+    "ocr_text/read_code": {
+      "n": 21,
+      "distinct_answers": 21,
+      "majority_guess_acc": 0.048
+    },
+    "pie_chart/compare": {
+      "n": 3,
+      "distinct_answers": 2,
+      "majority_guess_acc": 0.667
+    },
+    "pie_chart/largest": {
+      "n": 15,
+      "distinct_answers": 14,
+      "majority_guess_acc": 0.133
+    },
+    "pie_chart/percent_of": {
+      "n": 6,
+      "distinct_answers": 6,
+      "majority_guess_acc": 0.167
+    },
+    "pie_chart/smallest": {
+      "n": 6,
+      "distinct_answers": 6,
+      "majority_guess_acc": 0.167
+    },
+    "scatter_plot/correlation": {
+      "n": 3,
+      "distinct_answers": 1,
+      "majority_guess_acc": 1.0
+    },
+    "scatter_plot/count_group": {
+      "n": 4,
+      "distinct_answers": 4,
+      "majority_guess_acc": 0.25
+    },
+    "scatter_plot/count_points": {
+      "n": 12,
+      "distinct_answers": 9,
+      "majority_guess_acc": 0.25
+    },
+    "scatter_plot/count_region": {
+      "n": 11,
+      "distinct_answers": 10,
+      "majority_guess_acc": 0.182
+    },
+    "spatial/above": {
+      "n": 9,
+      "distinct_answers": 2,
+      "majority_guess_acc": 0.556
+    },
+    "spatial/count_right_of": {
+      "n": 5,
+      "distinct_answers": 3,
+      "majority_guess_acc": 0.4
+    },
+    "spatial/extreme": {
+      "n": 3,
+      "distinct_answers": 3,
+      "majority_guess_acc": 0.333
+    },
+    "spatial/left_of": {
+      "n": 10,
+      "distinct_answers": 2,
+      "majority_guess_acc": 0.6
+    },
+    "spatial/nearest": {
+      "n": 3,
+      "distinct_answers": 3,
+      "majority_guess_acc": 0.333
+    },
+    "table/col_sum": {
+      "n": 6,
+      "distinct_answers": 6,
+      "majority_guess_acc": 0.167
+    },
+    "table/count_above": {
+      "n": 3,
+      "distinct_answers": 2,
+      "majority_guess_acc": 0.667
+    },
+    "table/lookup": {
+      "n": 11,
+      "distinct_answers": 11,
+      "majority_guess_acc": 0.091
+    },
+    "table/row_max": {
+      "n": 10,
+      "distinct_answers": 10,
+      "majority_guess_acc": 0.1
+    }
+  },
+  "majority_guess_accuracy_overall": 0.309
+}

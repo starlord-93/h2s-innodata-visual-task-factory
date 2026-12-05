@@ -1,0 +1,2231 @@
+{
+  "manifest": {
+    "by_difficulty": {
+      "easy": 110,
+      "hard": 110,
+      "medium": 110
+    },
+    "by_family": {
+      "bar_chart": 30,
+      "calendar": 30,
+      "clock": 30,
+      "counting": 30,
+      "grid_map": 30,
+      "line_chart": 30,
+      "ocr_text": 30,
+      "pie_chart": 30,
+      "scatter_plot": 30,
+      "spatial": 30,
+      "table": 30
+    },
+    "by_qtype": {
+      "bar_chart/argmax": 7,
+      "bar_chart/argmin": 4,
+      "bar_chart/compare": 3,
+      "bar_chart/count_above": 5,
+      "bar_chart/diff": 3,
+      "bar_chart/ratio": 4,
+      "bar_chart/value_of": 4,
+      "calendar/count_marked": 11,
+      "calendar/count_weekday": 3,
+      "calendar/nth_weekday": 8,
+      "calendar/weekday_of": 8,
+      "clock/minutes_until_hour": 9,
+      "clock/read_time": 21,
+      "counting/count_color": 4,
+      "counting/count_color_shape": 9,
+      "counting/count_shape": 10,
+      "counting/count_total": 4,
+      "counting/most_common_shape": 3,
+      "grid_map/cell_lookup": 9,
+      "grid_map/count_walls_row": 6,
+      "grid_map/shortest_path": 15,
+      "line_chart/compare_at": 8,
+      "line_chart/count_increases": 4,
+      "line_chart/peak_x": 7,
+      "line_chart/trend": 3,
+      "line_chart/value_at": 8,
+      "ocr_text/count_char": 9,
+      "ocr_text/read_code": 21,
+      "pie_chart/compare": 3,
+      "pie_chart/largest": 15,
+      "pie_chart/percent_of": 6,
+      "pie_chart/smallest": 6,
+      "scatter_plot/correlation": 3,
+      "scatter_plot/count_group": 4,
+      "scatter_plot/count_points": 12,
+      "scatter_plot/count_region": 11,
+      "spatial/above": 9,
+      "spatial/count_right_of": 5,
+      "spatial/extreme": 3,
+      "spatial/left_of": 10,
+      "spatial/nearest": 3,
+      "table/col_sum": 6,
+      "table/count_above": 3,
+      "table/lookup": 11,
+      "table/row_max": 10
+    },
+    "families": [
+      "bar_chart",
+      "line_chart",
+      "pie_chart",
+      "scatter_plot",
+      "table",
+      "counting",
+      "clock",
+      "spatial",
+      "grid_map",
+      "ocr_text",
+      "calendar"
+    ],
+    "generator_version": "1.0.0",
+    "n_per_family": 30,
+    "n_tasks": 330,
+    "overrides": {},
+    "python": "3.13.18",
+    "rejected_samples": {
+      "bar_chart:difference too small to read": 1,
+      "bar_chart:tied values": 134,
+      "calendar:no weekend marks": 1,
+      "counting:no clear winner": 1,
+      "line_chart:needs two series": 11,
+      "pie_chart:no fair split": 15,
+      "scatter_plot:single group": 22,
+      "spatial:borderline object": 4,
+      "spatial:extreme not clear": 3,
+      "spatial:nearest not clear": 1
+    },
+    "seconds": 24.5,
+    "seed": 7,
+    "trap_ratio": 0.3,
+    "trap_tasks": 99
+  },
+  "validation_passed": true,
+  "models": {
+    "cv-pixel-baseline": {
+      "simulated": false,
+      "is_mock": false,
+      "groups": {
+        "all": {
+          "correct": 19,
+          "n": 24,
+          "acc": 0.7917,
+          "ci95": [
+            0.5953,
+            0.9076
+          ]
+        },
+        "family:scatter_plot": {
+          "correct": 11,
+          "n": 16,
+          "acc": 0.6875,
+          "ci95": [
+            0.444,
+            0.8584
+          ]
+        },
+        "difficulty:easy": {
+          "correct": 7,
+          "n": 8,
+          "acc": 0.875,
+          "ci95": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "trap:clean": {
+          "correct": 17,
+          "n": 18,
+          "acc": 0.9444,
+          "ci95": [
+            0.7424,
+            0.9901
+          ]
+        },
+        "qtype:scatter_plot/count_points": {
+          "correct": 8,
+          "n": 12,
+          "acc": 0.6667,
+          "ci95": [
+            0.3906,
+            0.8619
+          ]
+        },
+        "family_trap:scatter_plot|clean": {
+          "correct": 11,
+          "n": 12,
+          "acc": 0.9167,
+          "ci95": [
+            0.6461,
+            0.9851
+          ]
+        },
+        "difficulty:medium": {
+          "correct": 6,
+          "n": 8,
+          "acc": 0.75,
+          "ci95": [
+            0.4093,
+            0.9285
+          ]
+        },
+        "difficulty:hard": {
+          "correct": 6,
+          "n": 8,
+          "acc": 0.75,
+          "ci95": [
+            0.4093,
+            0.9285
+          ]
+        },
+        "qtype:scatter_plot/count_group": {
+          "correct": 3,
+          "n": 4,
+          "acc": 0.75,
+          "ci95": [
+            0.3006,
+            0.9544
+          ]
+        },
+        "trap:trap": {
+          "correct": 2,
+          "n": 6,
+          "acc": 0.3333,
+          "ci95": [
+            0.0968,
+            0.7
+          ]
+        },
+        "family_trap:scatter_plot|trap": {
+          "correct": 0,
+          "n": 4,
+          "acc": 0.0,
+          "ci95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "family:counting": {
+          "correct": 8,
+          "n": 8,
+          "acc": 1.0,
+          "ci95": [
+            0.6756,
+            1.0
+          ]
+        },
+        "qtype:counting/count_color": {
+          "correct": 4,
+          "n": 4,
+          "acc": 1.0,
+          "ci95": [
+            0.5101,
+            1.0
+          ]
+        },
+        "family_trap:counting|clean": {
+          "correct": 6,
+          "n": 6,
+          "acc": 1.0,
+          "ci95": [
+            0.6097,
+            1.0
+          ]
+        },
+        "qtype:counting/count_total": {
+          "correct": 4,
+          "n": 4,
+          "acc": 1.0,
+          "ci95": [
+            0.5101,
+            1.0
+          ]
+        },
+        "family_trap:counting|trap": {
+          "correct": 2,
+          "n": 2,
+          "acc": 1.0,
+          "ci95": [
+            0.3424,
+            1.0
+          ]
+        }
+      },
+      "trap_kinds": {
+        "scatter_plot:dense": {
+          "correct": 0,
+          "n": 2,
+          "acc": 0.0
+        },
+        "scatter_plot:overlap": {
+          "correct": 0,
+          "n": 2,
+          "acc": 0.0
+        },
+        "counting:size_jitter": {
+          "correct": 2,
+          "n": 2,
+          "acc": 1.0
+        },
+        "counting:occlusion": {
+          "correct": 1,
+          "n": 1,
+          "acc": 1.0
+        },
+        "counting:similar_colors": {
+          "correct": 1,
+          "n": 1,
+          "acc": 1.0
+        }
+      },
+      "failure_kinds": {
+        "correct": 19,
+        "off_by_one": 3,
+        "large_numeric_error": 1,
+        "near_miss": 1
+      },
+      "parse_modes": {
+        "answer_line": 24
+      },
+      "latency_median_s": 0.106,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      }
+    },
+    "mock-oracle": {
+      "simulated": false,
+      "is_mock": true,
+      "groups": {
+        "all": {
+          "correct": 330,
+          "n": 330,
+          "acc": 1.0,
+          "ci95": [
+            0.9885,
+            1.0
+          ]
+        },
+        "family:bar_chart": {
+          "correct": 30,
+          "n": 30,
+          "acc": 1.0,
+          "ci95": [
+            0.8865,
+            1.0
+          ]
+        },
+        "difficulty:easy": {
+          "correct": 110,
+          "n": 110,
+          "acc": 1.0,
+          "ci95": [
+            0.9663,
+            1.0
+          ]
+        },
+        "trap:clean": {
+          "correct": 231,
+          "n": 231,
+          "acc": 1.0,
+          "ci95": [
+            0.9836,
+            1.0
+          ]
+        },
+        "qtype:bar_chart/argmax": {
+          "correct": 7,
+          "n": 7,
+          "acc": 1.0,
+          "ci95": [
+            0.6457,
+            1.0
+          ]
+        },
+        "family_trap:bar_chart|clean": {
+          "correct": 21,
+          "n": 21,
+          "acc": 1.0,
+          "ci95": [
+            0.8454,
+            1.0
+          ]
+        },
+        "difficulty:medium": {
+          "correct": 110,
+          "n": 110,
+          "acc": 1.0,
+          "ci95": [
+            0.9663,
+            1.0
+          ]
+        },
+        "difficulty:hard": {
+          "correct": 110,
+          "n": 110,
+          "acc": 1.0,
+          "ci95": [
+            0.9663,
+            1.0
+          ]
+        },
+        "qtype:bar_chart/argmin": {
+          "correct": 4,
+          "n": 4,
+          "acc": 1.0,
+          "ci95": [
+            0.5101,
+            1.0
+          ]
+        },
+        "qtype:bar_chart/value_of": {
+          "correct": 4,
+          "n": 4,
+          "acc": 1.0,
+          "ci95": [
+            0.5101,
+            1.0
+          ]
+        },
+        "qtype:bar_chart/diff": {
+          "correct": 3,
+          "n": 3,
+          "acc": 1.0,
+          "ci95": [
+            0.4385,
+            1.0
+          ]
+        },
+        "qtype:bar_chart/compare": {
+          "correct": 3,
+          "n": 3,
+          "acc": 1.0,
+          "ci95": [
+            0.4385,
+            1.0
+          ]
+        },
+        "qtype:bar_chart/ratio": {
+          "correct": 4,
+          "n": 4,
+          "acc": 1.0,
+          "ci95": [
+            0.5101,
+            1.0
+          ]
+        },
+        "qtype:bar_chart/count_above": {
+          "correct": 5,
+          "n": 5,
+          "acc": 1.0,
+          "ci95": [
+            0.5655,
+            1.0
+          ]
+        },
+        "trap:trap": {
+          "correct": 99,
+          "n": 99,
+          "acc": 1.0,
+          "ci95": [
+            0.9626,
+            1.0
+          ]
+        },
+        "family_trap:bar_chart|trap": {
+          "correct": 9,
+          "n": 9,
+          "acc": 1.0,
+          "ci95": [
+            0.7008,
+            1.0
+          ]
+        },
+        "family:line_chart": {
+          "correct": 30,
+          "n": 30,
+          "acc": 1.0,
+          "ci95": [
+            0.8865,
+            1.0
+          ]
+        },
+        "qtype:line_chart/peak_x": {
+          "correct": 7,
+          "n": 7,
+          "acc": 1.0,
+          "ci95": [
+            0.6457,
+            1.0
+          ]
+        },
+        "family_trap:line_chart|clean": {
+          "correct": 21,
+          "n": 21,
+          "acc": 1.0,
+          "ci95": [
+            0.8454,
+            1.0
+          ]
+        },
+        "qtype:line_chart/value_at": {
+          "correct": 8,
+          "n": 8,
+          "acc": 1.0,
+          "ci95": [
+            0.6756,
+            1.0
+          ]
+        },
+        "qtype:line_chart/compare_at": {
+          "correct": 8,
+          "n": 8,
+          "acc": 1.0,
+          "ci95": [
+            0.6756,
+            1.0
+          ]
+        },
+        "qtype:line_chart/trend": {
+          "correct": 3,
+          "n": 3,
+          "acc": 1.0,
+          "ci95": [
+            0.4385,
+            1.0
+          ]
+        },
+        "qtype:line_chart/count_increases": {
+          "correct": 4,
+          "n": 4,
+          "acc": 1.0,
+          "ci95": [
+            0.5101,
+            1.0
+          ]
+        },
+        "family_trap:line_chart|trap": {
+          "correct": 9,
+          "n": 9,
+          "acc": 1.0,
+          "ci95": [
+            0.7008,
+            1.0
+          ]
+        },
+        "family:pie_chart": {
+          "correct": 30,
+          "n": 30,
+          "acc": 1.0,
+          "ci95": [
+            0.8865,
+            1.0
+          ]
+        },
+        "qtype:pie_chart/largest": {
+          "correct": 15,
+          "n": 15,
+          "acc": 1.0,
+          "ci95": [
+            0.7961,
+            1.0
+          ]
+        },
+        "family_trap:pie_chart|clean": {
+          "correct": 21,
+          "n": 21,
+          "acc": 1.0,
+          "ci95": [
+            0.8454,
+            1.0
+          ]
+        },
+        "qtype:pie_chart/smallest": {
+          "correct": 6,
+          "n": 6,
+          "acc": 1.0,
+          "ci95": [
+            0.6097,
+            1.0
+          ]
+        },
+        "qtype:pie_chart/percent_of": {
+          "correct": 6,
+          "n": 6,
+          "acc": 1.0,
+          "ci95": [
+            0.6097,
+            1.0
+          ]
+        },
+        "qtype:pie_chart/compare": {
+          "correct": 3,
+          "n": 3,
+          "acc": 1.0,
+          "ci95": [
+            0.4385,
+            1.0
+          ]
+        },
+        "family_trap:pie_chart|trap": {
+          "correct": 9,
+          "n": 9,
+          "acc": 1.0,
+          "ci95": [
+            0.7008,
+            1.0
+          ]
+        },
+        "family:scatter_plot": {
+          "correct": 30,
+          "n": 30,
+          "acc": 1.0,
+          "ci95": [
+            0.8865,
+            1.0
+          ]
+        },
+        "qtype:scatter_plot/count_points": {
+          "correct": 12,
+          "n": 12,
+          "acc": 1.0,
+          "ci95": [
+            0.7575,
+            1.0
+          ]
+        },
+        "family_trap:scatter_plot|clean": {
+          "correct": 21,
+          "n": 21,
+          "acc": 1.0,
+          "ci95": [
+            0.8454,
+            1.0
+          ]
+        },
+        "qtype:scatter_plot/count_region": {
+          "correct": 11,
+          "n": 11,
+          "acc": 1.0,
+          "ci95": [
+            0.7412,
+            1.0
+          ]
+        },
+        "qtype:scatter_plot/count_group": {
+          "correct": 4,
+          "n": 4,
+          "acc": 1.0,
+          "ci95": [
+            0.5101,
+            1.0
+          ]
+        },
+        "qtype:scatter_plot/correlation": {
+          "correct": 3,
+          "n": 3,
+          "acc": 1.0,
+          "ci95": [
+            0.4385,
+            1.0
+          ]
+        },
+        "family_trap:scatter_plot|trap": {
+          "correct": 9,
+          "n": 9,
+          "acc": 1.0,
+          "ci95": [
+            0.7008,
+            1.0
+          ]
+        },
+        "family:table": {
+          "correct": 30,
+          "n": 30,
+          "acc": 1.0,
+          "ci95": [
+            0.8865,
+            1.0
+          ]
+        },
+        "qtype:table/lookup": {
+          "correct": 11,
+          "n": 11,
+          "acc": 1.0,
+          "ci95": [
+            0.7412,
+            1.0
+          ]
+        },
+        "family_trap:table|clean": {
+          "correct": 21,
+          "n": 21,
+          "acc": 1.0,
+          "ci95": [
+            0.8454,
+            1.0
+          ]
+        },
+        "qtype:table/row_max": {
+          "correct": 10,
+          "n": 10,
+          "acc": 1.0,
+          "ci95": [
+            0.7225,
+            1.0
+          ]
+        },
+        "qtype:table/col_sum": {
+          "correct": 6,
+          "n": 6,
+          "acc": 1.0,
+          "ci95": [
+            0.6097,
+            1.0
+          ]
+        },
+        "qtype:table/count_above": {
+          "correct": 3,
+          "n": 3,
+          "acc": 1.0,
+          "ci95": [
+            0.4385,
+            1.0
+          ]
+        },
+        "family_trap:table|trap": {
+          "correct": 9,
+          "n": 9,
+          "acc": 1.0,
+          "ci95": [
+            0.7008,
+            1.0
+          ]
+        },
+        "family:counting": {
+          "correct": 30,
+          "n": 30,
+          "acc": 1.0,
+          "ci95": [
+            0.8865,
+            1.0
+          ]
+        },
+        "qtype:counting/count_color_shape": {
+          "correct": 9,
+          "n": 9,
+          "acc": 1.0,
+          "ci95": [
+            0.7008,
+            1.0
+          ]
+        },
+        "family_trap:counting|clean": {
+          "correct": 21,
+          "n": 21,
+          "acc": 1.0,
+          "ci95": [
+            0.8454,
+            1.0
+          ]
+        },
+        "qtype:counting/count_shape": {
+          "correct": 10,
+          "n": 10,
+          "acc": 1.0,
+          "ci95": [
+            0.7225,
+            1.0
+          ]
+        },
+        "qtype:counting/count_color": {
+          "correct": 4,
+          "n": 4,
+          "acc": 1.0,
+          "ci95": [
+            0.5101,
+            1.0
+          ]
+        },
+        "qtype:counting/most_common_shape": {
+          "correct": 3,
+          "n": 3,
+          "acc": 1.0,
+          "ci95": [
+            0.4385,
+            1.0
+          ]
+        },
+        "qtype:counting/count_total": {
+          "correct": 4,
+          "n": 4,
+          "acc": 1.0,
+          "ci95": [
+            0.5101,
+            1.0
+          ]
+        },
+        "family_trap:counting|trap": {
+          "correct": 9,
+          "n": 9,
+          "acc": 1.0,
+          "ci95": [
+            0.7008,
+            1.0
+          ]
+        },
+        "family:clock": {
+          "correct": 30,
+          "n": 30,
+          "acc": 1.0,
+          "ci95": [
+            0.8865,
+            1.0
+          ]
+        },
+        "qtype:clock/read_time": {
+          "correct": 21,
+          "n": 21,
+          "acc": 1.0,
+          "ci95": [
+            0.8454,
+            1.0
+          ]
+        },
+        "family_trap:clock|clean": {
+          "correct": 21,
+          "n": 21,
+          "acc": 1.0,
+          "ci95": [
+            0.8454,
+            1.0
+          ]
+        },
+        "qtype:clock/minutes_until_hour": {
+          "correct": 9,
+          "n": 9,
+          "acc": 1.0,
+          "ci95": [
+            0.7008,
+            1.0
+          ]
+        },
+        "family_trap:clock|trap": {
+          "correct": 9,
+          "n": 9,
+          "acc": 1.0,
+          "ci95": [
+            0.7008,
+            1.0
+          ]
+        },
+        "family:spatial": {
+          "correct": 30,
+          "n": 30,
+          "acc": 1.0,
+          "ci95": [
+            0.8865,
+            1.0
+          ]
+        },
+        "qtype:spatial/left_of": {
+          "correct": 10,
+          "n": 10,
+          "acc": 1.0,
+          "ci95": [
+            0.7225,
+            1.0
+          ]
+        },
+        "family_trap:spatial|clean": {
+          "correct": 21,
+          "n": 21,
+          "acc": 1.0,
+          "ci95": [
+            0.8454,
+            1.0
+          ]
+        },
+        "qtype:spatial/above": {
+          "correct": 9,
+          "n": 9,
+          "acc": 1.0,
+          "ci95": [
+            0.7008,
+            1.0
+          ]
+        },
+        "qtype:spatial/nearest": {
+          "correct": 3,
+          "n": 3,
+          "acc": 1.0,
+          "ci95": [
+            0.4385,
+            1.0
+          ]
+        },
+        "qtype:spatial/extreme": {
+          "correct": 3,
+          "n": 3,
+          "acc": 1.0,
+          "ci95": [
+            0.4385,
+            1.0
+          ]
+        },
+        "qtype:spatial/count_right_of": {
+          "correct": 5,
+          "n": 5,
+          "acc": 1.0,
+          "ci95": [
+            0.5655,
+            1.0
+          ]
+        },
+        "family_trap:spatial|trap": {
+          "correct": 9,
+          "n": 9,
+          "acc": 1.0,
+          "ci95": [
+            0.7008,
+            1.0
+          ]
+        },
+        "family:grid_map": {
+          "correct": 30,
+          "n": 30,
+          "acc": 1.0,
+          "ci95": [
+            0.8865,
+            1.0
+          ]
+        },
+        "qtype:grid_map/shortest_path": {
+          "correct": 15,
+          "n": 15,
+          "acc": 1.0,
+          "ci95": [
+            0.7961,
+            1.0
+          ]
+        },
+        "family_trap:grid_map|clean": {
+          "correct": 21,
+          "n": 21,
+          "acc": 1.0,
+          "ci95": [
+            0.8454,
+            1.0
+          ]
+        },
+        "qtype:grid_map/cell_lookup": {
+          "correct": 9,
+          "n": 9,
+          "acc": 1.0,
+          "ci95": [
+            0.7008,
+            1.0
+          ]
+        },
+        "qtype:grid_map/count_walls_row": {
+          "correct": 6,
+          "n": 6,
+          "acc": 1.0,
+          "ci95": [
+            0.6097,
+            1.0
+          ]
+        },
+        "family_trap:grid_map|trap": {
+          "correct": 9,
+          "n": 9,
+          "acc": 1.0,
+          "ci95": [
+            0.7008,
+            1.0
+          ]
+        },
+        "family:ocr_text": {
+          "correct": 30,
+          "n": 30,
+          "acc": 1.0,
+          "ci95": [
+            0.8865,
+            1.0
+          ]
+        },
+        "qtype:ocr_text/read_code": {
+          "correct": 21,
+          "n": 21,
+          "acc": 1.0,
+          "ci95": [
+            0.8454,
+            1.0
+          ]
+        },
+        "family_trap:ocr_text|clean": {
+          "correct": 21,
+          "n": 21,
+          "acc": 1.0,
+          "ci95": [
+            0.8454,
+            1.0
+          ]
+        },
+        "qtype:ocr_text/count_char": {
+          "correct": 9,
+          "n": 9,
+          "acc": 1.0,
+          "ci95": [
+            0.7008,
+            1.0
+          ]
+        },
+        "family_trap:ocr_text|trap": {
+          "correct": 9,
+          "n": 9,
+          "acc": 1.0,
+          "ci95": [
+            0.7008,
+            1.0
+          ]
+        },
+        "family:calendar": {
+          "correct": 30,
+          "n": 30,
+          "acc": 1.0,
+          "ci95": [
+            0.8865,
+            1.0
+          ]
+        },
+        "qtype:calendar/weekday_of": {
+          "correct": 8,
+          "n": 8,
+          "acc": 1.0,
+          "ci95": [
+            0.6756,
+            1.0
+          ]
+        },
+        "family_trap:calendar|clean": {
+          "correct": 21,
+          "n": 21,
+          "acc": 1.0,
+          "ci95": [
+            0.8454,
+            1.0
+          ]
+        },
+        "qtype:calendar/nth_weekday": {
+          "correct": 8,
+          "n": 8,
+          "acc": 1.0,
+          "ci95": [
+            0.6756,
+            1.0
+          ]
+        },
+        "qtype:calendar/count_marked": {
+          "correct": 11,
+          "n": 11,
+          "acc": 1.0,
+          "ci95": [
+            0.7412,
+            1.0
+          ]
+        },
+        "qtype:calendar/count_weekday": {
+          "correct": 3,
+          "n": 3,
+          "acc": 1.0,
+          "ci95": [
+            0.4385,
+            1.0
+          ]
+        },
+        "family_trap:calendar|trap": {
+          "correct": 9,
+          "n": 9,
+          "acc": 1.0,
+          "ci95": [
+            0.7008,
+            1.0
+          ]
+        }
+      },
+      "trap_kinds": {
+        "bar_chart:near_equal": {
+          "correct": 4,
+          "n": 4,
+          "acc": 1.0
+        },
+        "bar_chart:legend_only": {
+          "correct": 4,
+          "n": 4,
+          "acc": 1.0
+        },
+        "bar_chart:many_bars": {
+          "correct": 1,
+          "n": 1,
+          "acc": 1.0
+        },
+        "bar_chart:truncated_axis": {
+          "correct": 1,
+          "n": 1,
+          "acc": 1.0
+        },
+        "line_chart:log_scale": {
+          "correct": 3,
+          "n": 3,
+          "acc": 1.0
+        },
+        "line_chart:similar_colors": {
+          "correct": 1,
+          "n": 1,
+          "acc": 1.0
+        },
+        "line_chart:dual_axis": {
+          "correct": 5,
+          "n": 5,
+          "acc": 1.0
+        },
+        "pie_chart:similar_colors": {
+          "correct": 5,
+          "n": 5,
+          "acc": 1.0
+        },
+        "pie_chart:near_equal": {
+          "correct": 4,
+          "n": 4,
+          "acc": 1.0
+        },
+        "scatter_plot:dense": {
+          "correct": 5,
+          "n": 5,
+          "acc": 1.0
+        },
+        "scatter_plot:overlap": {
+          "correct": 4,
+          "n": 4,
+          "acc": 1.0
+        },
+        "table:similar_names": {
+          "correct": 4,
+          "n": 4,
+          "acc": 1.0
+        },
+        "table:dense": {
+          "correct": 5,
+          "n": 5,
+          "acc": 1.0
+        },
+        "counting:size_jitter": {
+          "correct": 5,
+          "n": 5,
+          "acc": 1.0
+        },
+        "counting:similar_colors": {
+          "correct": 4,
+          "n": 4,
+          "acc": 1.0
+        },
+        "counting:occlusion": {
+          "correct": 6,
+          "n": 6,
+          "acc": 1.0
+        },
+        "clock:similar_hands": {
+          "correct": 5,
+          "n": 5,
+          "acc": 1.0
+        },
+        "clock:second_hand": {
+          "correct": 2,
+          "n": 2,
+          "acc": 1.0
+        },
+        "clock:near_hour": {
+          "correct": 2,
+          "n": 2,
+          "acc": 1.0
+        },
+        "spatial:same_shape": {
+          "correct": 7,
+          "n": 7,
+          "acc": 1.0
+        },
+        "spatial:near_tie": {
+          "correct": 2,
+          "n": 2,
+          "acc": 1.0
+        },
+        "grid_map:detour": {
+          "correct": 6,
+          "n": 6,
+          "acc": 1.0
+        },
+        "grid_map:no_labels_half": {
+          "correct": 3,
+          "n": 3,
+          "acc": 1.0
+        },
+        "ocr_text:noise": {
+          "correct": 8,
+          "n": 8,
+          "acc": 1.0
+        },
+        "ocr_text:confusable": {
+          "correct": 4,
+          "n": 4,
+          "acc": 1.0
+        },
+        "ocr_text:rotation": {
+          "correct": 4,
+          "n": 4,
+          "acc": 1.0
+        },
+        "calendar:sunday_start": {
+          "correct": 4,
+          "n": 4,
+          "acc": 1.0
+        },
+        "calendar:marked_weekend": {
+          "correct": 5,
+          "n": 5,
+          "acc": 1.0
+        }
+      },
+      "failure_kinds": {
+        "correct": 330
+      },
+      "parse_modes": {
+        "answer_line": 330
+      },
+      "latency_median_s": 0.0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      }
+    },
+    "mock-random": {
+      "simulated": false,
+      "is_mock": true,
+      "groups": {
+        "all": {
+          "correct": 33,
+          "n": 330,
+          "acc": 0.1,
+          "ci95": [
+            0.0721,
+            0.1371
+          ]
+        },
+        "family:bar_chart": {
+          "correct": 2,
+          "n": 30,
+          "acc": 0.0667,
+          "ci95": [
+            0.0185,
+            0.2132
+          ]
+        },
+        "difficulty:easy": {
+          "correct": 12,
+          "n": 110,
+          "acc": 0.1091,
+          "ci95": [
+            0.0635,
+            0.1811
+          ]
+        },
+        "trap:clean": {
+          "correct": 24,
+          "n": 231,
+          "acc": 0.1039,
+          "ci95": [
+            0.0708,
+            0.1499
+          ]
+        },
+        "qtype:bar_chart/argmax": {
+          "correct": 0,
+          "n": 7,
+          "acc": 0.0,
+          "ci95": [
+            0.0,
+            0.3543
+          ]
+        },
+        "family_trap:bar_chart|clean": {
+          "correct": 2,
+          "n": 21,
+          "acc": 0.0952,
+          "ci95": [
+            0.0265,
+            0.2891
+          ]
+        },
+        "difficulty:medium": {
+          "correct": 9,
+          "n": 110,
+          "acc": 0.0818,
+          "ci95": [
+            0.0436,
+            0.1482
+          ]
+        },
+        "difficulty:hard": {
+          "correct": 12,
+          "n": 110,
+          "acc": 0.1091,
+          "ci95": [
+            0.0635,
+            0.1811
+          ]
+        },
+        "qtype:bar_chart/argmin": {
+          "correct": 1,
+          "n": 4,
+          "acc": 0.25,
+          "ci95": [
+            0.0456,
+            0.6994
+          ]
+        },
+        "qtype:bar_chart/value_of": {
+          "correct": 0,
+          "n": 4,
+          "acc": 0.0,
+          "ci95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "qtype:bar_chart/diff": {
+          "correct": 0,
+          "n": 3,
+          "acc": 0.0,
+          "ci95": [
+            0.0,
+            0.5615
+          ]
+        },
+        "qtype:bar_chart/compare": {
+          "correct": 1,
+          "n": 3,
+          "acc": 0.3333,
+          "ci95": [
+            0.0615,
+            0.7923
+          ]
+        },
+        "qtype:bar_chart/ratio": {
+          "correct": 0,
+          "n": 4,
+          "acc": 0.0,
+          "ci95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "qtype:bar_chart/count_above": {
+          "correct": 0,
+          "n": 5,
+          "acc": 0.0,
+          "ci95": [
+            0.0,
+            0.4345
+          ]
+        },
+        "trap:trap": {
+          "correct": 9,
+          "n": 99,
+          "acc": 0.0909,
+          "ci95": [
+            0.0486,
+            0.1638
+          ]
+        },
+        "family_trap:bar_chart|trap": {
+          "correct": 0,
+          "n": 9,
+          "acc": 0.0,
+          "ci95": [
+            0.0,
+            0.2992
+          ]
+        },
+        "family:line_chart": {
+          "correct": 7,
+          "n": 30,
+          "acc": 0.2333,
+          "ci95": [
+            0.1179,
+            0.4093
+          ]
+        },
+        "qtype:line_chart/peak_x": {
+          "correct": 1,
+          "n": 7,
+          "acc": 0.1429,
+          "ci95": [
+            0.0257,
+            0.5131
+          ]
+        },
+        "family_trap:line_chart|clean": {
+          "correct": 5,
+          "n": 21,
+          "acc": 0.2381,
+          "ci95": [
+            0.1063,
+            0.4509
+          ]
+        },
+        "qtype:line_chart/value_at": {
+          "correct": 2,
+          "n": 8,
+          "acc": 0.25,
+          "ci95": [
+            0.0715,
+            0.5907
+          ]
+        },
+        "qtype:line_chart/compare_at": {
+          "correct": 3,
+          "n": 8,
+          "acc": 0.375,
+          "ci95": [
+            0.1368,
+            0.6943
+          ]
+        },
+        "qtype:line_chart/trend": {
+          "correct": 1,
+          "n": 3,
+          "acc": 0.3333,
+          "ci95": [
+            0.0615,
+            0.7923
+          ]
+        },
+        "qtype:line_chart/count_increases": {
+          "correct": 0,
+          "n": 4,
+          "acc": 0.0,
+          "ci95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "family_trap:line_chart|trap": {
+          "correct": 2,
+          "n": 9,
+          "acc": 0.2222,
+          "ci95": [
+            0.0632,
+            0.5474
+          ]
+        },
+        "family:pie_chart": {
+          "correct": 7,
+          "n": 30,
+          "acc": 0.2333,
+          "ci95": [
+            0.1179,
+            0.4093
+          ]
+        },
+        "qtype:pie_chart/largest": {
+          "correct": 5,
+          "n": 15,
+          "acc": 0.3333,
+          "ci95": [
+            0.1518,
+            0.5829
+          ]
+        },
+        "family_trap:pie_chart|clean": {
+          "correct": 3,
+          "n": 21,
+          "acc": 0.1429,
+          "ci95": [
+            0.0498,
+            0.3464
+          ]
+        },
+        "qtype:pie_chart/smallest": {
+          "correct": 1,
+          "n": 6,
+          "acc": 0.1667,
+          "ci95": [
+            0.0301,
+            0.5635
+          ]
+        },
+        "qtype:pie_chart/percent_of": {
+          "correct": 1,
+          "n": 6,
+          "acc": 0.1667,
+          "ci95": [
+            0.0301,
+            0.5635
+          ]
+        },
+        "qtype:pie_chart/compare": {
+          "correct": 0,
+          "n": 3,
+          "acc": 0.0,
+          "ci95": [
+            0.0,
+            0.5615
+          ]
+        },
+        "family_trap:pie_chart|trap": {
+          "correct": 4,
+          "n": 9,
+          "acc": 0.4444,
+          "ci95": [
+            0.1888,
+            0.7334
+          ]
+        },
+        "family:scatter_plot": {
+          "correct": 2,
+          "n": 30,
+          "acc": 0.0667,
+          "ci95": [
+            0.0185,
+            0.2132
+          ]
+        },
+        "qtype:scatter_plot/count_points": {
+          "correct": 0,
+          "n": 12,
+          "acc": 0.0,
+          "ci95": [
+            0.0,
+            0.2425
+          ]
+        },
+        "family_trap:scatter_plot|clean": {
+          "correct": 2,
+          "n": 21,
+          "acc": 0.0952,
+          "ci95": [
+            0.0265,
+            0.2891
+          ]
+        },
+        "qtype:scatter_plot/count_region": {
+          "correct": 0,
+          "n": 11,
+          "acc": 0.0,
+          "ci95": [
+            0.0,
+            0.2588
+          ]
+        },
+        "qtype:scatter_plot/count_group": {
+          "correct": 0,
+          "n": 4,
+          "acc": 0.0,
+          "ci95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "qtype:scatter_plot/correlation": {
+          "correct": 2,
+          "n": 3,
+          "acc": 0.6667,
+          "ci95": [
+            0.2077,
+            0.9385
+          ]
+        },
+        "family_trap:scatter_plot|trap": {
+          "correct": 0,
+          "n": 9,
+          "acc": 0.0,
+          "ci95": [
+            0.0,
+            0.2992
+          ]
+        },
+        "family:table": {
+          "correct": 2,
+          "n": 30,
+          "acc": 0.0667,
+          "ci95": [
+            0.0185,
+            0.2132
+          ]
+        },
+        "qtype:table/lookup": {
+          "correct": 0,
+          "n": 11,
+          "acc": 0.0,
+          "ci95": [
+            0.0,
+            0.2588
+          ]
+        },
+        "family_trap:table|clean": {
+          "correct": 2,
+          "n": 21,
+          "acc": 0.0952,
+          "ci95": [
+            0.0265,
+            0.2891
+          ]
+        },
+        "qtype:table/row_max": {
+          "correct": 2,
+          "n": 10,
+          "acc": 0.2,
+          "ci95": [
+            0.0567,
+            0.5098
+          ]
+        },
+        "qtype:table/col_sum": {
+          "correct": 0,
+          "n": 6,
+          "acc": 0.0,
+          "ci95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "qtype:table/count_above": {
+          "correct": 0,
+          "n": 3,
+          "acc": 0.0,
+          "ci95": [
+            0.0,
+            0.5615
+          ]
+        },
+        "family_trap:table|trap": {
+          "correct": 0,
+          "n": 9,
+          "acc": 0.0,
+          "ci95": [
+            0.0,
+            0.2992
+          ]
+        },
+        "family:counting": {
+          "correct": 0,
+          "n": 30,
+          "acc": 0.0,
+          "ci95": [
+            0.0,
+            0.1135
+          ]
+        },
+        "qtype:counting/count_color_shape": {
+          "correct": 0,
+          "n": 9,
+          "acc": 0.0,
+          "ci95": [
+            0.0,
+            0.2992
+          ]
+        },
+        "family_trap:counting|clean": {
+          "correct": 0,
+          "n": 21,
+          "acc": 0.0,
+          "ci95": [
+            0.0,
+            0.1546
+          ]
+        },
+        "qtype:counting/count_shape": {
+          "correct": 0,
+          "n": 10,
+          "acc": 0.0,
+          "ci95": [
+            0.0,
+            0.2775
+          ]
+        },
+        "qtype:counting/count_color": {
+          "correct": 0,
+          "n": 4,
+          "acc": 0.0,
+          "ci95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "qtype:counting/most_common_shape": {
+          "correct": 0,
+          "n": 3,
+          "acc": 0.0,
+          "ci95": [
+            0.0,
+            0.5615
+          ]
+        },
+        "qtype:counting/count_total": {
+          "correct": 0,
+          "n": 4,
+          "acc": 0.0,
+          "ci95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "family_trap:counting|trap": {
+          "correct": 0,
+          "n": 9,
+          "acc": 0.0,
+          "ci95": [
+            0.0,
+            0.2992
+          ]
+        },
+        "family:clock": {
+          "correct": 0,
+          "n": 30,
+          "acc": 0.0,
+          "ci95": [
+            0.0,
+            0.1135
+          ]
+        },
+        "qtype:clock/read_time": {
+          "correct": 0,
+          "n": 21,
+          "acc": 0.0,
+          "ci95": [
+            0.0,
+            0.1546
+          ]
+        },
+        "family_trap:clock|clean": {
+          "correct": 0,
+          "n": 21,
+          "acc": 0.0,
+          "ci95": [
+            0.0,
+            0.1546
+          ]
+        },
+        "qtype:clock/minutes_until_hour": {
+          "correct": 0,
+          "n": 9,
+          "acc": 0.0,
+          "ci95": [
+            0.0,
+            0.2992
+          ]
+        },
+        "family_trap:clock|trap": {
+          "correct": 0,
+          "n": 9,
+          "acc": 0.0,
+          "ci95": [
+            0.0,
+            0.2992
+          ]
+        },
+        "family:spatial": {
+          "correct": 10,
+          "n": 30,
+          "acc": 0.3333,
+          "ci95": [
+            0.1923,
+            0.5122
+          ]
+        },
+        "qtype:spatial/left_of": {
+          "correct": 5,
+          "n": 10,
+          "acc": 0.5,
+          "ci95": [
+            0.2366,
+            0.7634
+          ]
+        },
+        "family_trap:spatial|clean": {
+          "correct": 8,
+          "n": 21,
+          "acc": 0.381,
+          "ci95": [
+            0.2075,
+            0.5912
+          ]
+        },
+        "qtype:spatial/above": {
+          "correct": 4,
+          "n": 9,
+          "acc": 0.4444,
+          "ci95": [
+            0.1888,
+            0.7334
+          ]
+        },
+        "qtype:spatial/nearest": {
+          "correct": 1,
+          "n": 3,
+          "acc": 0.3333,
+          "ci95": [
+            0.0615,
+            0.7923
+          ]
+        },
+        "qtype:spatial/extreme": {
+          "correct": 0,
+          "n": 3,
+          "acc": 0.0,
+          "ci95": [
+            0.0,
+            0.5615
+          ]
+        },
+        "qtype:spatial/count_right_of": {
+          "correct": 0,
+          "n": 5,
+          "acc": 0.0,
+          "ci95": [
+            0.0,
+            0.4345
+          ]
+        },
+        "family_trap:spatial|trap": {
+          "correct": 2,
+          "n": 9,
+          "acc": 0.2222,
+          "ci95": [
+            0.0632,
+            0.5474
+          ]
+        },
+        "family:grid_map": {
+          "correct": 1,
+          "n": 30,
+          "acc": 0.0333,
+          "ci95": [
+            0.0059,
+            0.1667
+          ]
+        },
+        "qtype:grid_map/shortest_path": {
+          "correct": 0,
+          "n": 15,
+          "acc": 0.0,
+          "ci95": [
+            0.0,
+            0.2039
+          ]
+        },
+        "family_trap:grid_map|clean": {
+          "correct": 0,
+          "n": 21,
+          "acc": 0.0,
+          "ci95": [
+            0.0,
+            0.1546
+          ]
+        },
+        "qtype:grid_map/cell_lookup": {
+          "correct": 1,
+          "n": 9,
+          "acc": 0.1111,
+          "ci95": [
+            0.0199,
+            0.435
+          ]
+        },
+        "qtype:grid_map/count_walls_row": {
+          "correct": 0,
+          "n": 6,
+          "acc": 0.0,
+          "ci95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "family_trap:grid_map|trap": {
+          "correct": 1,
+          "n": 9,
+          "acc": 0.1111,
+          "ci95": [
+            0.0199,
+            0.435
+          ]
+        },
+        "family:ocr_text": {
+          "correct": 0,
+          "n": 30,
+          "acc": 0.0,
+          "ci95": [
+            0.0,
+            0.1135
+          ]
+        },
+        "qtype:ocr_text/read_code": {
+          "correct": 0,
+          "n": 21,
+          "acc": 0.0,
+          "ci95": [
+            0.0,
+            0.1546
+          ]
+        },
+        "family_trap:ocr_text|clean": {
+          "correct": 0,
+          "n": 21,
+          "acc": 0.0,
+          "ci95": [
+            0.0,
+            0.1546
+          ]
+        },
+        "qtype:ocr_text/count_char": {
+          "correct": 0,
+          "n": 9,
+          "acc": 0.0,
+          "ci95": [
+            0.0,
+            0.2992
+          ]
+        },
+        "family_trap:ocr_text|trap": {
+          "correct": 0,
+          "n": 9,
+          "acc": 0.0,
+          "ci95": [
+            0.0,
+            0.2992
+          ]
+        },
+        "family:calendar": {
+          "correct": 2,
+          "n": 30,
+          "acc": 0.0667,
+          "ci95": [
+            0.0185,
+            0.2132
+          ]
+        },
+        "qtype:calendar/weekday_of": {
+          "correct": 2,
+          "n": 8,
+          "acc": 0.25,
+          "ci95": [
+            0.0715,
+            0.5907
+          ]
+        },
+        "family_trap:calendar|clean": {
+          "correct": 2,
+          "n": 21,
+          "acc": 0.0952,
+          "ci95": [
+            0.0265,
+            0.2891
+          ]
+        },
+        "qtype:calendar/nth_weekday": {
+          "correct": 0,
+          "n": 8,
+          "acc": 0.0,
+          "ci95": [
+            0.0,
+            0.3244
+          ]
+        },
+        "qtype:calendar/count_marked": {
+          "correct": 0,
+          "n": 11,
+          "acc": 0.0,
+          "ci95": [
+            0.0,
+            0.2588
+          ]
+        },
+        "qtype:calendar/count_weekday": {
+          "correct": 0,
+          "n": 3,
+          "acc": 0.0,
+          "ci95": [
+            0.0,
+            0.5615
+          ]
+        },
+        "family_trap:calendar|trap": {
+          "correct": 0,
+          "n": 9,
+          "acc": 0.0,
+          "ci95": [
+            0.0,
+            0.2992
+          ]
+        }
+      },
+      "trap_kinds": {
+        "bar_chart:near_equal": {
+          "correct": 0,
+          "n": 4,
+          "acc": 0.0
+        },
+        "bar_chart:legend_only": {
+          "correct": 0,
+          "n": 4,
+          "acc": 0.0
+        },
+        "bar_chart:many_bars": {
+          "correct": 0,
+          "n": 1,
+          "acc": 0.0
+        },
+        "bar_chart:truncated_axis": {
+          "correct": 0,
+          "n": 1,
+          "acc": 0.0
+        },
+        "line_chart:log_scale": {
+          "correct": 0,
+          "n": 3,
+          "acc": 0.0
+        },
+        "line_chart:similar_colors": {
+          "correct": 1,
+          "n": 1,
+          "acc": 1.0
+        },
+        "line_chart:dual_axis": {
+          "correct": 1,
+          "n": 5,
+          "acc": 0.2
+        },
+        "pie_chart:similar_colors": {
+          "correct": 1,
+          "n": 5,
+          "acc": 0.2
+        },
+        "pie_chart:near_equal": {
+          "correct": 3,
+          "n": 4,
+          "acc": 0.75
+        },
+        "scatter_plot:dense": {
+          "correct": 0,
+          "n": 5,
+          "acc": 0.0
+        },
+        "scatter_plot:overlap": {
+          "correct": 0,
+          "n": 4,
+          "acc": 0.0
+        },
+        "table:similar_names": {
+          "correct": 0,
+          "n": 4,
+          "acc": 0.0
+        },
+        "table:dense": {
+          "correct": 0,
+          "n": 5,
+          "acc": 0.0
+        },
+        "counting:size_jitter": {
+          "correct": 0,
+          "n": 5,
+          "acc": 0.0
+        },
+        "counting:similar_colors": {
+          "correct": 0,
+          "n": 4,
+          "acc": 0.0
+        },
+        "counting:occlusion": {
+          "correct": 0,
+          "n": 6,
+          "acc": 0.0
+        },
+        "clock:similar_hands": {
+          "correct": 0,
+          "n": 5,
+          "acc": 0.0
+        },
+        "clock:second_hand": {
+          "correct": 0,
+          "n": 2,
+          "acc": 0.0
+        },
+        "clock:near_hour": {
+          "correct": 0,
+          "n": 2,
+          "acc": 0.0
+        },
+        "spatial:same_shape": {
+          "correct": 1,
+          "n": 7,
+          "acc": 0.1429
+        },
+        "spatial:near_tie": {
+          "correct": 1,
+          "n": 2,
+          "acc": 0.5
+        },
+        "grid_map:detour": {
+          "correct": 0,
+          "n": 6,
+          "acc": 0.0
+        },
+        "grid_map:no_labels_half": {
+          "correct": 1,
+          "n": 3,
+          "acc": 0.3333
+        },
+        "ocr_text:noise": {
+          "correct": 0,
+          "n": 8,
+          "acc": 0.0
+        },
+        "ocr_text:confusable": {
+          "correct": 0,
+          "n": 4,
+          "acc": 0.0
+        },
+        "ocr_text:rotation": {
+          "correct": 0,
+          "n": 4,
+          "acc": 0.0
+        },
+        "calendar:sunday_start": {
+          "correct": 0,
+          "n": 4,
+          "acc": 0.0
+        },
+        "calendar:marked_weekend": {
+          "correct": 0,
+          "n": 5,
+          "acc": 0.0
+        }
+      },
+      "failure_kinds": {
+        "wrong_choice": 84,
+        "correct": 33,
+        "large_numeric_error": 160,
+        "near_miss": 11,
+        "hands_swapped_or_other": 13,
+        "minute_hand_misread": 6,
+        "hour_hand_misread": 2,
+        "wrong_characters": 19,
+        "lookalike_characters": 2
+      },
+      "parse_modes": {
+        "answer_line": 330
+      },
+      "latency_median_s": 0.0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      }
+    }
+  },
+  "sweeps": {
+    "scatter_plot:n": {
+      "family": "scatter_plot",
+      "knob": "n",
+      "values": [
+        5,
+        10,
+        15,
+        20,
+        30,
+        40,
+        60
+      ],
+      "n_per_value": 20,
+      "qtype": "count_points",
+      "results": {
+        "cv-pixel-baseline": [
+          0.9,
+          0.9,
+          0.7,
+          0.85,
+          0.9,
+          0.9,
+          0.8
+        ],
+        "mock-random": [
+          0.0,
+          0.0,
+          0.0,
+          0.05,
+          0.0,
+          0.0,
+          0.05
+        ]
+      }
+    },
+    "bar_chart:gap_pct": {
+      "family": "bar_chart",
+      "knob": "gap_pct",
+      "values": [
+        30,
+        15,
+        8,
+        4,
+        2,
+        1
+      ],
+      "n_per_value": 20,
+      "qtype": "argmax",
+      "results": {
+        "mock-random": [
+          0.2,
+          0.2,
+          0.2,
+          0.2,
+          0.2,
+          0.2
+        ]
+      }
+    },
+    "counting:n": {
+      "family": "counting",
+      "knob": "n",
+      "values": [
+        4,
+        8,
+        12,
+        16,
+        24,
+        32,
+        40
+      ],
+      "n_per_value": 20,
+      "qtype": "count_total",
+      "results": {
+        "cv-pixel-baseline": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          0.95,
+          0.95,
+          0.9
+        ],
+        "mock-random": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    }
+  }
+}
