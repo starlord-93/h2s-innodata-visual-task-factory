@@ -100,6 +100,9 @@ python -m vtf sweep runs/main --family scatter_plot --knob n --model nova-pro=be
 
 ### Cost and repeat runs
 
+One full run costs less than USD 3 per model for most Bedrock vision models. See [docs/COST.md](docs/COST.md).
+
+
 - The harness writes every raw response to `responses/<model>.jsonl`. A repeat run sends only the tasks that have no saved response, so an interrupted run continues where it stopped.
 - Use `--limit 50` or `--families bar_chart clock` to test a model on a small set first.
 - One full run is 330 calls per model. Each call sends one 640 x 480 PNG image and asks for at most 600 output tokens.
@@ -170,7 +173,9 @@ vtf/
   sweep.py       breaking-point sweeps
   report.py      scorecard and dashboard
 tests/           pytest suite, including the mutation test
-docs/TECHNICAL.md  design and validation write-up
+docs/TECHNICAL.md     design and validation write-up
+docs/ARCHITECTURE.md  HLD and LLD (diagrams in docs/architecture.html)
+docs/COST.md          Bedrock cost estimate per model
 ```
 
 ## Add a task family

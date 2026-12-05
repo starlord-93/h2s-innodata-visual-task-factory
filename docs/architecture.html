@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visual Task Factory architecture</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm engineering document, conclusion first, exact tables.
+   IDEA: a scientific plate: large labelled figures with leader lines, narrow text.
+   PICTURE: the system diagram, then the per-task proof path.
+   COLOUR and TYPE: white ground, ink, prussian for the main path, carmine for checks. Literata titles, Inter body.
+   LAYOUT: one column up to 1100px, figures full width, tables in scroll boxes. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e8eaf0);--mute:light-dark(#555b66,#a3a9b5);
+--line:light-dark(#d9dce2,#2a303a);--box:light-dark(#f4f6f9,#171c24);--pr:light-dark(#0b4f8a,#6fb0ea);--cr:light-dark(#c1121f,#ff6b74);--prs:light-dark(#e6eef7,#13263a);--crs:light-dark(#fbe8ea,#3a1519)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px);max-width:1180px;margin:0 auto}
+h1,h2,h3{font-family:Literata,Georgia,serif;font-weight:600;line-height:1.1;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:clamp(30px,4.6vw,48px)}h2{font-size:clamp(22px,2.8vw,30px);margin-top:1.6em}h3{font-size:19px;margin-top:1.4em}
+p{max-width:70ch}.lead{font-size:18px;color:var(--mute)}
+nav.scroll{display:flex;gap:18px;overflow-x:auto;padding:10px 0;border-block:1px solid var(--line);margin:18px 0 8px;white-space:nowrap}
+nav a{color:var(--pr);text-decoration:none;font-weight:600;font-size:15px;flex:none}nav a:focus-visible{outline:2px solid var(--pr)}
+figure{margin:18px 0 6px}figcaption{color:var(--mute);font-size:14px;margin-top:6px}
+.fig svg{width:100%;height:auto;display:block}
+svg .bx{fill:var(--box);stroke:var(--line);stroke-width:1.5}svg .pr{fill:var(--prs);stroke:var(--pr);stroke-width:1.8}
+svg .ck{fill:var(--crs);stroke:var(--cr);stroke-width:1.8}svg text{fill:var(--ink);font:600 15px Inter,sans-serif}
+svg .s{font:400 12.5px Inter,sans-serif;fill:var(--mute)}svg .ar{stroke:var(--pr);stroke-width:2;fill:none}
+svg .ad{stroke:var(--mute);stroke-width:1.6;fill:none;stroke-dasharray:5 4}svg .ac{stroke:var(--cr);stroke-width:2;fill:none}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:600;background:var(--box)}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}tr.t td{font-weight:600}
+code,pre{font:14px/1.5 ui-monospace,Menlo,Consolas,monospace}code{overflow-wrap:anywhere}
+pre{background:var(--box);border:1px solid var(--line);padding:14px;overflow-x:auto;border-radius:6px}
+.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:18px 0}
+.k{border-top:3px solid var(--pr);padding-top:8px}.k b{display:block;font:600 clamp(26px,3vw,34px)/1.1 Literata,serif}.k span{color:var(--mute);font-size:14px}
+.note{font-size:14px;color:var(--mute)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+html{scroll-padding-top:20px}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="band">
+<h1>Visual Task Factory: every answer key is proved from the drawn image</h1>
+<p class="lead">One Python package turns a seed into a verified visual question, tests any vision model on it and reports where the model fails. No database and no server: all state is files in one run folder.</p>
+<div class="keys">
+<div class="k"><b>11</b><span>task families, 45 question types</span></div>
+<div class="k"><b>5</b><span>validation checks on every task</span></div>
+<div class="k"><b>5</b><span>model adapter kinds behind one interface</span></div>
+<div class="k"><b>&lt; $3</b><span>per model for one full Bedrock run, most models</span></div>
+</div>
+<nav class="scroll" aria-label="Sections"><a href="#hld">High-level design</a><a href="#proof">Proof path</a><a href="#decisions">Decisions</a><a href="#lld">Low-level design</a><a href="#schemas">Data schemas</a><a href="#adapters">Adapters</a><a href="#cost">Cost</a></nav>
+
+<h2 id="hld">High-level design</h2>
+<p>The operator runs <code>python -m vtf</code>. The factory writes tasks to the run folder. The validator and the evaluator read from it. The reporter joins everything into one dashboard. Only the model adapters call outside services.</p>
+<figure class="fig">
+<svg viewBox="0 0 1000 430" role="img" aria-label="System diagram">
+<defs><marker id="m1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="currentColor" style="color:var(--pr)"/></marker>
+<marker id="m2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" style="fill:var(--cr)"/></marker></defs>
+<rect class="bx" x="20" y="60" width="160" height="78" rx="8"/><text x="100" y="94" text-anchor="middle">Task families</text><text class="s" x="100" y="116" text-anchor="middle">sample, render, ask, solve</text>
+<rect class="pr" x="220" y="60" width="160" height="78" rx="8"/><text x="300" y="94" text-anchor="middle">Factory</text><text class="s" x="300" y="116" text-anchor="middle">seeds, mix, reject unfair</text>
+<rect class="bx" x="420" y="52" width="170" height="94" rx="8"/><text x="505" y="84" text-anchor="middle">Run folder</text><text class="s" x="505" y="106" text-anchor="middle">PNG, tasks.jsonl</text><text class="s" x="505" y="124" text-anchor="middle">responses, sweeps</text>
+<rect class="ck" x="630" y="60" width="160" height="78" rx="8"/><text x="710" y="94" text-anchor="middle">Validator</text><text class="s" x="710" y="116" text-anchor="middle">checks V1 to V5</text>
+<rect class="pr" x="830" y="60" width="150" height="78" rx="8"/><text x="905" y="94" text-anchor="middle">Reporter</text><text class="s" x="905" y="116" text-anchor="middle">scorecard, dashboard</text>
+<rect class="bx" x="20" y="270" width="160" height="78" rx="8"/><text x="100" y="304" text-anchor="middle">CLI</text><text class="s" x="100" y="326" text-anchor="middle">python -m vtf</text>
+<rect class="pr" x="420" y="270" width="170" height="78" rx="8"/><text x="505" y="304" text-anchor="middle">Evaluator</text><text class="s" x="505" y="326" text-anchor="middle">evaluate, sweep, cache</text>
+<rect class="pr" x="630" y="270" width="160" height="78" rx="8"/><text x="710" y="304" text-anchor="middle">Adapters</text><text class="s" x="710" y="326" text-anchor="middle">make_model(spec)</text>
+<rect class="ck" x="630" y="370" width="160" height="50" rx="8"/><text x="710" y="400" text-anchor="middle">Checker</text>
+<g><rect class="bx" x="830" y="214" width="150" height="40" rx="6"/><text x="905" y="239" text-anchor="middle">Amazon Bedrock</text>
+<rect class="bx" x="830" y="262" width="150" height="40" rx="6"/><text x="905" y="287" text-anchor="middle">OpenAI-compatible</text>
+<rect class="bx" x="830" y="310" width="150" height="40" rx="6"/><text x="905" y="335" text-anchor="middle">Anthropic API</text>
+<rect class="bx" x="830" y="358" width="150" height="40" rx="6"/><text x="905" y="383" text-anchor="middle">Pixel CV, mocks</text></g>
+<path class="ar" d="M180 99H218" marker-end="url(#m1)"/><path class="ar" d="M380 99H418" marker-end="url(#m1)"/>
+<path class="ar" d="M590 99H628" marker-end="url(#m1)"/><path class="ar" d="M790 99H828" marker-end="url(#m1)"/>
+<path class="ar" d="M490 146V268" marker-end="url(#m1)"/><path class="ar" d="M520 268V148" marker-end="url(#m1)"/>
+<text class="s" x="482" y="210" text-anchor="end">image + prompt</text><text class="s" x="528" y="210">scored replies</text>
+<path class="ar" d="M590 309H628" marker-end="url(#m1)"/>
+<path class="ar" d="M790 300L828 234M790 304L828 282M790 314L828 330M790 322L828 378"/>
+<path class="ac" d="M680 348V368" marker-end="url(#m2)"/><path class="ac" d="M630 395H505V350" marker-end="url(#m2)"/>
+<path class="ar" d="M505 52V30H905V58" marker-end="url(#m1)"/><text class="s" x="705" y="24" text-anchor="middle">reads tasks, responses, sweeps</text>
+<path class="ad" d="M180 290C260 290 260 140 300 140"/><path class="ad" d="M180 309H418"/>
+<text class="s" x="300" y="330" text-anchor="middle">commands</text>
+<text class="s" x="905" y="160" text-anchor="middle">dashboard.html</text><text class="s" x="905" y="178" text-anchor="middle">scorecard.md / .json</text>
+</svg>
+<figcaption>Blue path: data flow. Red boxes: checks that can fail a task or an answer. Dashed: commands from the CLI.</figcaption>
+</figure>
+
+<h3>Components</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Component</th><th>Module</th><th>Responsibility</th></tr></thead><tbody>
+<tr><td>Task families</td><td><code>vtf/families/*.py</code></td><td>Draw parameters, render the image, write question and key, solve from the trace</td></tr>
+<tr><td>Factory</td><td><code>vtf/factory.py</code></td><td>Seeded generation, difficulty and trap mix, question rotation, rejection of unfair scenes</td></tr>
+<tr><td>Validator</td><td><code>vtf/validate.py</code></td><td>Checks V1 to V5 on every task</td></tr>
+<tr><td>Checker</td><td><code>vtf/checker.py</code></td><td>Extract and score a model answer</td></tr>
+<tr><td>Adapters</td><td><code>vtf/models.py</code>, <code>vtf/baselines.py</code></td><td>One interface for Bedrock, OpenAI-compatible, Anthropic, pixel baseline, mocks</td></tr>
+<tr><td>Evaluator</td><td><code>vtf/evaluate.py</code>, <code>vtf/sweep.py</code></td><td>Parallel calls, retry, cache, resume, breaking-point sweeps</td></tr>
+<tr><td>Reporter</td><td><code>vtf/report.py</code></td><td>Scorecard and single-file HTML dashboard</td></tr>
+<tr><td>CLI</td><td><code>vtf/__main__.py</code></td><td><code>generate</code>, <code>validate</code>, <code>evaluate</code>, <code>sweep</code>, <code>report</code>, <code>demo</code>, <code>families</code></td></tr>
+</tbody></table></div>
+
+<h2 id="proof">Proof path for one task</h2>
+<p>The answer key and the proof come from two separate paths. The key comes from the parameters. The proof reads what the renderer actually drew. V1 passes only when both agree.</p>
+<figure class="fig">
+<svg viewBox="0 0 1000 250" role="img" aria-label="Per-task proof path">
+<rect class="bx" x="10" y="95" width="110" height="60" rx="8"/><text x="65" y="130" text-anchor="middle">Seed</text>
+<rect class="pr" x="160" y="95" width="130" height="60" rx="8"/><text x="225" y="122" text-anchor="middle">sample</text><text class="s" x="225" y="142" text-anchor="middle">parameters</text>
+<rect class="pr" x="340" y="20" width="140" height="60" rx="8"/><text x="410" y="47" text-anchor="middle">ask</text><text class="s" x="410" y="67" text-anchor="middle">from parameters</text>
+<rect class="bx" x="530" y="20" width="150" height="60" rx="8"/><text x="605" y="56" text-anchor="middle">Answer key</text>
+<rect class="pr" x="340" y="170" width="140" height="60" rx="8"/><text x="410" y="197" text-anchor="middle">render</text><text class="s" x="410" y="217" text-anchor="middle">matplotlib, Pillow</text>
+<rect class="bx" x="530" y="170" width="150" height="60" rx="8"/><text x="605" y="197" text-anchor="middle">PNG + trace</text><text class="s" x="605" y="217" text-anchor="middle">read from pixels</text>
+<rect class="pr" x="720" y="170" width="110" height="60" rx="8"/><text x="775" y="197" text-anchor="middle">solve</text><text class="s" x="775" y="217" text-anchor="middle">trace only</text>
+<rect class="ck" x="870" y="95" width="120" height="60" rx="8"/><text x="930" y="122" text-anchor="middle">V1</text><text class="s" x="930" y="142" text-anchor="middle">equal?</text>
+<path class="ar" d="M120 125H158" marker-end="url(#m1)"/><path class="ar" d="M290 115L338 60" marker-end="url(#m1)"/><path class="ar" d="M290 135L338 190" marker-end="url(#m1)"/>
+<path class="ar" d="M480 50H528" marker-end="url(#m1)"/><path class="ar" d="M480 200H528" marker-end="url(#m1)"/><path class="ar" d="M680 200H718" marker-end="url(#m1)"/>
+<path class="ac" d="M680 50H930V93" marker-end="url(#m2)"/><path class="ac" d="M830 200H930V157" marker-end="url(#m2)"/>
+</svg>
+<figcaption>V2 rebuilds the same task from the seed and compares PNG bytes. V3 tests the checker. V4 checks legibility guards. V5 checks duplicates and answer balance.</figcaption>
+</figure>
+
+<h2 id="decisions">Design decisions</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Decision</th><th>Reason</th></tr></thead><tbody>
+<tr><td>Key from parameters, proof from the trace</td><td>Two separate paths must agree. A bug in one path shows as a V1 failure.</td></tr>
+<tr><td>Seeded, byte-identical rebuild</td><td>Any task can be checked again later. Two model versions see the same dataset.</td></tr>
+<tr><td>Files, not a database</td><td>No setup. The run folder is the evidence.</td></tr>
+<tr><td>One adapter interface</td><td>A new provider needs about 20 lines.</td></tr>
+<tr><td>Response cache</td><td>An interrupted run resumes. No call is paid twice.</td></tr>
+<tr><td>Static HTML dashboard</td><td>Opens offline with images embedded. No server to host.</td></tr>
+</tbody></table></div>
+<h3>Deployment options</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Option</th><th>When to use</th><th>Extra AWS cost</th></tr></thead><tbody>
+<tr><td>Laptop with AWS credentials</td><td>Normal use, 330 tasks per model</td><td>Bedrock calls only</td></tr>
+<tr><td>EC2 in the Bedrock region</td><td>Large runs, a shared team box</td><td>Instance hours</td></tr>
+<tr><td>AWS Batch or Step Functions with S3</td><td>Thousands of tasks, nightly regression</td><td>S3, compute, CloudWatch (small). Needs the run folder on S3 or EFS.</td></tr>
+</tbody></table></div>
+
+<h2 id="lld">Low-level design</h2>
+<h3>File layout</h3>
+<pre>vtf/
+  __main__.py      CLI and the demo pipeline
+  core.py          Question, Task, Family, Reject, seeds, hashes
+  render_utils.py  matplotlib setup, colours, label pools
+  pil_utils.py     Pillow shapes, id-mask canvas
+  families/        11 families, one file each
+  factory.py       build_one, generate, load_tasks
+  validate.py      validate, positives, negatives, render_md
+  checker.py       extract_span, parse_number, parse_time, match_label, score
+  models.py        build_prompt, adapters, make_model, call_with_retry
+  baselines.py     PixelBaseline
+  evaluate.py      evaluate
+  sweep.py         run_sweep
+  report.py        aggregate, failure_kind, wilson, dashboard_html
+tests/test_pipeline.py   20 tests, mutation test included</pre>
+<h3>Family interface</h3>
+<pre>class Family:
+    name, description, qtypes, sweeps
+    def sample(self, rng, difficulty, trap, overrides=None) -&gt; dict   # params, may raise Reject
+    def render(self, params, path) -&gt; dict                            # trace read back from the drawing
+    def ask(self, params, trace, rng, qtype) -&gt; Question               # may raise Reject
+    def solve(self, trace, qtype, qargs) -&gt; Any                       # trace and qargs only
+    def tags(self, params) -&gt; list                                    # trap kinds</pre>
+<h3>Validator</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Check</th><th>Method</th><th>Pass rule</th></tr></thead><tbody>
+<tr><td>V1</td><td><code>solve(trace)</code> against the key</td><td>Relative error 1e-6 or less. Clock: within tolerance.</td></tr>
+<tr><td>V2</td><td><code>build_one</code> with the stored seed</td><td>Same params hash, question, answer, PNG hash</td></tr>
+<tr><td>V3</td><td>Correct and wrong phrasings through <code>score</code></td><td>All correct accepted, all wrong rejected</td></tr>
+<tr><td>V4</td><td>Guard metrics in the trace</td><td>Each metric meets its rule</td></tr>
+<tr><td>V5</td><td>Image hashes, answer counts</td><td>No duplicates. Majority-guess score reported.</td></tr>
+</tbody></table></div>
+
+<h2 id="schemas">Data schemas</h2>
+<h3>Task: one line in <code>tasks.jsonl</code></h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Field</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
+<tr><td><code>task_id</code></td><td>str</td><td>Family and index, for example <code>calendar-0029</code></td></tr>
+<tr><td><code>family</code>, <code>qtype</code>, <code>difficulty</code></td><td>str</td><td>Task class</td></tr>
+<tr><td><code>trap</code>, <code>tags</code></td><td>bool, list</td><td>Trap mode and trap kinds</td></tr>
+<tr><td><code>seed</code></td><td>int</td><td>Rebuilds the task</td></tr>
+<tr><td><code>question</code>, <code>answer</code></td><td>str, any</td><td>Text and key</td></tr>
+<tr><td><code>answer_type</code></td><td>str</td><td><code>int</code>, <code>number</code>, <code>time</code>, <code>label</code>, <code>text</code></td></tr>
+<tr><td><code>tolerance</code></td><td>dict</td><td><code>abs</code>, <code>rel</code> or <code>minutes</code>. Empty means exact.</td></tr>
+<tr><td><code>choices</code>, <code>qargs</code></td><td>list, dict</td><td>Valid labels, question arguments</td></tr>
+<tr><td><code>params</code>, <code>trace</code></td><td>dict</td><td>What was planned, what was drawn</td></tr>
+<tr><td><code>image</code>, <code>image_sha</code>, <code>params_sha</code></td><td>str</td><td>PNG path and hashes</td></tr>
+</tbody></table></div>
+<h3>Response: one line in <code>responses/&lt;model&gt;.jsonl</code></h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Field</th><th>Meaning</th></tr></thead><tbody>
+<tr><td><code>prompt</code>, <code>response</code></td><td>Exact text sent and received</td></tr>
+<tr><td><code>parsed</code>, <code>parse_mode</code></td><td>Value read and rule used: <code>answer_line</code>, <code>fallback_last_line</code>, <code>empty</code></td></tr>
+<tr><td><code>correct</code>, <code>reason</code></td><td>Score and reason</td></tr>
+<tr><td><code>latency_s</code>, <code>usage</code></td><td>Time and provider token counts</td></tr>
+<tr><td><code>error</code></td><td>Provider error. Failed calls are not cached, so a rerun retries them.</td></tr>
+<tr><td><code>is_mock</code>, <code>simulated</code></td><td>Marks rows that are not real model results</td></tr>
+</tbody></table></div>
+
+<h2 id="adapters">Model adapters</h2>
+<pre>def ask(self, image_bytes, prompt) -&gt; (text, usage)          # real models
+def ask_task(self, task, image_bytes, prompt) -&gt; (text, usage) # baselines and mocks
+def supports(self, task) -&gt; bool                              # optional</pre>
+<div class="scroll"><table class="stack"><thead><tr><th>Spec</th><th>Class</th><th>Transport</th></tr></thead><tbody>
+<tr><td><code>bedrock:&lt;model-id&gt;</code></td><td>BedrockModel</td><td>boto3 Converse, PNG bytes, temperature 0, 600 output tokens at most</td></tr>
+<tr><td><code>openai:&lt;model&gt;</code></td><td>OpenAICompatModel</td><td>POST <code>/chat/completions</code>, image as data URL</td></tr>
+<tr><td><code>anthropic:&lt;model&gt;</code></td><td>AnthropicModel</td><td>POST <code>/v1/messages</code>, base64 image</td></tr>
+<tr><td><code>cv:pixel</code></td><td>PixelBaseline</td><td>Local numpy and scipy</td></tr>
+<tr><td><code>mock:oracle</code>, <code>mock:random</code></td><td>MockModel</td><td>Local</td></tr>
+</tbody></table></div>
+<p>Calls run in a thread pool (default 4 workers). <code>call_with_retry</code> retries 4 times with 2, 4 and 8 second waits. One lock guards each response file. API keys come from the environment or the AWS credential chain and are never written to disk.</p>
+
+<h2 id="cost">Cost of one evaluation on Amazon Bedrock</h2>
+<p>Most models cost less than USD 3 for the full run with sweeps. Generation, validation and reports run locally and cost nothing.</p>
+<div class="scroll"><table><thead><tr><th>Model</th><th class="n">In / 1M</th><th class="n">Out / 1M</th><th class="n">330 tasks, typical</th><th class="n">330 + sweeps, max</th></tr></thead><tbody id="cost"></tbody></table></div>
+<p class="note">Prices: AWS Price List API, us-east-1, on-demand standard, in-region, published 3 to 5 Dec 2026, read 5 Dec 2026. Assumptions: input 600 tokens per call for Claude models (about 410 image tokens) and 1,800 for others (high estimate); output 200 typical, 600 maximum; 330 main calls plus 400 sweep calls. Global cross-region inference is about 10% lower where offered. Claude models are billed through AWS Marketplace on the same AWS bill.</p>
+<p>A suggested set of six models (Nova Lite, Nova Pro, Llama 3.2 90B, Llama 4 Maverick, Qwen3 VL, Claude Sonnet 5.5) costs about <b>USD 12.27</b> at the maximum.</p>
+</div>
+<script>
+{
+const M=[["Amazon Nova Lite",.06,.24,0],["Amazon Nova Pro",.8,3.2,0],["Amazon Nova 2 Lite",.33,2.75,0],["Amazon Nova 2 Pro",1.375,11,0],["Amazon Nova Premier",2.5,12.5,0],["Meta Llama 3.2 11B Vision",.16,.16,0],["Meta Llama 3.2 90B Vision",.72,.72,0],["Meta Llama 4 Scout 17B",.17,.66,0],["Meta Llama 4 Maverick 17B",.24,.97,0],["Google Gemma 3 27B",.23,.38,0],["Qwen3 VL 235B A22B",.53,2.66,0],["Mistral Pixtral Large 25.02",2,6,0],["Anthropic Claude Haiku 5.5",.11,.55,1],["Anthropic Claude Sonnet 5.5",2.2,11,1],["Anthropic Claude Opus 5.5",4.4,22,1]];
+const c=(n,i,o,cl,out)=>n*((cl?600:1800)*i+out*o)/1e6;
+const f=x=>'$'+x.toFixed(2);
+document.getElementById('cost').innerHTML=M.map(([m,i,o,cl])=>`<tr><td>${m}</td><td class="n">${i}</td><td class="n">${o}</td><td class="n">${f(c(330,i,o,cl,200))}</td><td class="n">${f(c(730,i,o,cl,600))}</td></tr>`).join('');
+}
+</script>
+</body>
+</html>
