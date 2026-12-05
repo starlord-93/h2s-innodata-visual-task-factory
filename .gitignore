@@ -1,6 +1,35 @@
+# Python
 __pycache__/
-*.pyc
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
 .pytest_cache/
-runs/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
 .venv/
+venv/
+env/
+
+# Run outputs (samples/demo is kept on purpose)
+runs/
+
+# Secrets and credentials
 .env
+.env.*
+*.pem
+*.key
+.aws/
+credentials
+aws_credentials*
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

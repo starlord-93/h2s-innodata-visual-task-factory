@@ -6,6 +6,8 @@ The system draws every image from known values. It computes the answer from the 
 
 Entry for the Innodata AI Hackathon, Challenge 02: Visual Task Factory.
 
+**Documentation:** [Technical write-up](docs/TECHNICAL.md) · [Architecture (HLD and LLD)](docs/ARCHITECTURE.md) · [Cost estimate](docs/COST.md) · [Sample validation report](samples/demo/validation_report.md)
+
 ## What it does
 
 1. **Generates** synthetic images and questions in 11 task families, with 45 question types, 3 difficulty levels and a trap mode.
@@ -185,3 +187,7 @@ docs/COST.md          Bedrock cost estimate per model
 3. Raise `Reject` in `sample` or `ask` when a scene is ambiguous. The factory then draws a new scene.
 4. Add the class to `vtf/families/__init__.py`.
 5. Run `python -m vtf validate` on a new run. V1 to V5 then check the new family.
+
+## Licence
+
+MIT. See [LICENSE](LICENSE).
