@@ -8,6 +8,21 @@ Entry for the Innodata AI Hackathon, Challenge 02: Visual Task Factory.
 
 **Documentation:** [Technical write-up](docs/TECHNICAL.md) · [Architecture (HLD and LLD)](docs/ARCHITECTURE.md) · [Cost estimate](docs/COST.md) · [Sample validation report](samples/demo/validation_report.md)
 
+**Live dashboards:** [Gemini results](https://starlord-93.github.io/h2s-innodata-visual-task-factory/samples/gemini/dashboard.html) · [Offline demo](https://starlord-93.github.io/h2s-innodata-visual-task-factory/samples/demo/dashboard.html) · [Architecture](https://starlord-93.github.io/h2s-innodata-visual-task-factory/docs/architecture.html)
+
+## Results
+
+Two Google Gemini models, all 330 tasks (11 families, 99 trap tasks), seed 7. Full scorecard: [samples/gemini/scorecard.md](samples/gemini/scorecard.md).
+
+| Model | Overall (95% CI) | Clean | Trap | Easy | Medium | Hard | Weakest families |
+|---|---|---|---|---|---|---|---|
+| Gemini 3.1 Flash Lite | 90.0% [86-93] | 93.9% | 80.8% | 95.5% | 90.9% | 83.6% | clock 70%, grid_map 70% |
+| Gemini 3.5 Flash Lite | 88.8% [85-92] | 93.1% | 78.8% | 93.6% | 89.1% | 83.6% | clock 63%, grid_map 63% |
+
+- Trap images cost both models 13 to 14 points. Accuracy falls 10 to 12 points from easy to hard tasks.
+- Clock reading and grid-map paths are the hardest skills. The most common failure kinds are large numeric errors and hour-hand misreads.
+- The newer model is not more accurate on this set: the confidence intervals overlap.
+
 ## What it does
 
 1. **Generates** synthetic images and questions in 11 task families, with 45 question types, 3 difficulty levels and a trap mode.
@@ -51,7 +66,26 @@ The demo generates 330 tasks, validates them, scores 3 offline models, runs 3 br
 
 ## Run real models
 
-Each model spec has the form `kind:model-id`. You can add a display name: `nova-lite=bedrock:amazon.nova-lite-v1:0`.
+Each model spec has the form `kind:model-id`. You can add a display name: `gemini-flash-lite=openai:gemini-3.1-flash-lite`.
+
+### Google Gemini (used for the results above)
+
+Create an API key in Google AI Studio. The free tier is enough for a full run. Gemini serves an OpenAI-compatible endpoint, so no extra adapter is needed:
+
+```bash
+export OPENAI_API_KEY=<your Gemini API key>
+export OPENAI_BASE_URL=https://generativelanguage.googleapis.com/v1beta/openai
+python -m vtf generate --out runs/main --n 30
+python -m vtf validate runs/main
+python -m vtf evaluate runs/main --workers 2 \
+  --model "gemini-3.1-flash-lite=openai:gemini-3.1-flash-lite" \
+  --model "gemini-3.5-flash-lite=openai:gemini-3.5-flash-lite"
+python -m vtf report runs/main
+```
+
+On Windows PowerShell, set the variables with `$env:OPENAI_API_KEY="..."` and `$env:OPENAI_BASE_URL="..."`.
+
+The free tier limits requests per minute. Calls that fail with HTTP 429 are not scored. Run the same `evaluate` command again, with `--workers 1`, to retry only those calls.
 
 ### Amazon Bedrock
 
@@ -68,12 +102,13 @@ Each model spec has the form `kind:model-id`. You can add a display name: `nova-
    python -m vtf evaluate runs/main \
      --model "nova-lite=bedrock:amazon.nova-lite-v1:0" \
      --model "nova-pro=bedrock:amazon.nova-pro-v1:0" \
-     --model "claude=bedrock:<claude-inference-profile-id>" \
-     --model "llama-vision=bedrock:<llama-3.2-vision-inference-profile-id>"
+     --model "llama4-maverick=bedrock:us.meta.llama4-maverick-17b-instruct-v1:0"
    python -m vtf report runs/main
    ```
 
-The harness uses the Bedrock Converse API, so one adapter works for every Bedrock vision model.
+The harness uses the Bedrock Converse API, so one adapter works for every Bedrock vision model. Amazon Nova and Meta Llama need no AWS Marketplace subscription. Llama models are called through their `us.` cross-region inference profile IDs.
+
+If every call fails with `Error 002: Access to Bedrock models is not allowed for this account`, the account has an account-level restriction. Only AWS Support can remove it.
 
 ### OpenAI-compatible endpoints
 
@@ -102,7 +137,7 @@ python -m vtf sweep runs/main --family scatter_plot --knob n --model nova-pro=be
 
 ### Cost and repeat runs
 
-One full run costs less than USD 3 per model for most Bedrock vision models. See [docs/COST.md](docs/COST.md).
+A full run on the Gemini free tier costs nothing. On Bedrock, one full run costs less than USD 3 per model for most vision models. See [docs/COST.md](docs/COST.md).
 
 
 - The harness writes every raw response to `responses/<model>.jsonl`. A repeat run sends only the tasks that have no saved response, so an interrupted run continues where it stopped.
@@ -159,7 +194,9 @@ runs/<name>/
 - `mock-random` guesses. It gives the chance level.
 - `cv-pixel-baseline` reads only the image pixels with colour segmentation and connected components. It answers counting questions only.
 
-The sample run contains no results from AI models. Use the commands above to add them.
+The demo run contains no results from AI models.
+
+`samples/gemini/` contains the scorecard, dashboard and validation report of the Gemini run in [Results](#results).
 
 ## Project layout
 
