@@ -33,3 +33,7 @@ aws_credentials*
 .idea/
 .DS_Store
 Thumbs.db
+
+# Local files, not for the repository
+CLAUDE.md
+thumbnail.png
